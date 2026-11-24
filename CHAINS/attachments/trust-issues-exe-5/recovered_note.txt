@@ -1,0 +1,24 @@
+[DEVICE EXTRACTION REPORT]
+
+Device: Unknown
+SIM: Not present
+Contacts: No entries
+Call history: No entries
+
+Recovered file:
+notes/draft.txt
+
+----------------------------------------
+
+The Medina Mapping initiative is still
+unfinished.
+
+Bab El Bhar is done.
+Zitouna is done.
+Dar Hussein still needs its coordinates.
+
+I pushed the latest version before leaving.
+
+----------------------------------------
+
+End of recovered file.

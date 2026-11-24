@@ -1,0 +1,60 @@
+TASK 05 — PART I THE LANGUAGE OF NUMBERS =======================
+
+You have intercepted an encrypted transmission.
+
+The message was protected using RSA. The information below is public;
+the private key is not.
+
+PUBLIC KEY
+
+n = 1430034800189 e = 65537
+
+ENCRYPTED TRANSMISSION
+
+1323468042390 896291567388 970275097860 63484986662 1231019786098
+537704331569 752264264407 137967085080
+
+YOUR OBJECTIVE
+
+Recover the original message.
+
+To do so, investigate the mathematics behind RSA:
+
+1.  Factorize n into its two prime factors, p and q.
+2.  Use those factors to calculate Euler’s Totient Function, φ(n).
+3.  Find the private exponent d, the modular inverse of e modulo φ(n).
+4.  Use d to decrypt each ciphertext block.
+5.  Reconstruct the original message.
+
+MATHEMATICAL REFERENCES
+
+For two distinct prime factors:
+
+    n = p × q
+
+    φ(n) = (p − 1)(q − 1)
+
+The private exponent d satisfies:
+
+    e × d ≡ 1 (mod φ(n))
+
+RSA decryption:
+
+    m = c^d mod n
+
+BLOCK FORMAT
+
+Each decrypted block represents exactly FOUR ASCII characters.
+
+Convert each decrypted integer into four bytes using big-endian order.
+Keep leading zero bytes if any occur. Then join the blocks in the order
+provided.
+
+You may use a programming language or command-line tools to assist with
+the calculations. The reasoning and the recovered message are yours to
+find.
+
+The public key is not the answer. The ciphertext is not the answer. Find
+what lies between them.
+
+3301

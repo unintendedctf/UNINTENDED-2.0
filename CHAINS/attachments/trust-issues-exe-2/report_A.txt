@@ -1,0 +1,41 @@
+INTELLIGENCE REPORT
+===================
+
+REPORT ID: RPT-A
+TITLE: TIDE-4 Infrastructure Assessment
+AUTHOR: E. Voss
+PUBLISHED: 2024-06-14T13:42:00Z
+CLASSIFICATION: INTERNAL
+
+SUMMARY
+-------
+
+Recent infrastructure activity associated with the TIDE-4
+cluster has been assessed as consistent with operations
+attributed to GROUP K.
+
+The assessment is based on a collection referenced under
+the internal source handle COLL-77.
+
+COLLECTION DETAILS
+------------------
+
+Source Handle: COLL-77
+Collection Window: 2024-06-11T09:14:00Z
+Sensor Sequence: TS-441
+Marker: K-17
+Payload Fingerprint: 7F2A91C0
+Cluster: TIDE-4
+
+ASSESSMENT
+----------
+
+The observed marker and infrastructure characteristics
+are considered relevant to the current GROUP K assessment.
+
+No direct operator identification was obtained during
+this collection.
+
+CONFIDENCE: MEDIUM
+
+END OF REPORT

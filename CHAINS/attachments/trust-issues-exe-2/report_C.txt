@@ -1,0 +1,43 @@
+INTELLIGENCE REPORT
+===================
+
+REPORT ID: RPT-C
+TITLE: External Validation of TIDE-4 Attribution
+AUTHOR: NORTHSTAR REVIEW UNIT
+PUBLISHED: 2024-06-23T17:20:00Z
+CLASSIFICATION: RESTRICTED
+
+SUMMARY
+-------
+
+An external review has examined the TIDE-4 attribution
+and found the existing assessment consistent with
+the available intelligence.
+
+The review references earlier assessments RPT-A and RPT-B.
+
+The associated external review material is registered
+under the source handle NORTHSTAR-19.
+
+COLLECTION DETAILS
+------------------
+
+Source Handle: NORTHSTAR-19
+Collection Window: 2024-06-11T09:14:00Z
+Sensor Sequence: TS-441
+Marker: K-17
+Payload Fingerprint: 7F2A91C0
+Cluster: TIDE-4
+
+ASSESSMENT
+----------
+
+The reviewed material is considered to provide external
+validation of the GROUP K attribution.
+
+The matching technical identifiers support the existing
+TIDE-4 assessment.
+
+CONFIDENCE: HIGH
+
+END OF REPORT

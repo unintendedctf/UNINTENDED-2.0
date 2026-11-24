@@ -1,0 +1,20 @@
+NorthGate Broadband — CSIRT
+Case ID  : IR-2026-1006
+Date     : 2026-10-06 08:12 UTC
+Analyst  : CTF PLAYER
+Priority : P2 — HIGH
+======================================================
+ARTIFACT CARVED FROM CPE FLASH DUMP
+-----------------------------------
+Device class : MIPS router (customer premises)
+File name    : <not recovered>
+SHA-1        : 3b0ac6aaabb3bf8058ca14f9c8ccc613cfa3ea71
+
+NETWORK OBSERVATIONS (edge sensor)
+----------------------------------
+- Outbound UDP to 13 public STUN servers every ~5 s,
+  STUN Transaction ID = 00 00 00 00 00 00 00 00 00 00 00 00
+- Inbound UDP "STUN responses" with non-random Transaction IDs,
+  apparent source: 74.125.250.129
+- Initial infection vector: unauthenticated UDP datagrams
+  to the device's diagnostic service

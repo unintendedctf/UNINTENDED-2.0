@@ -1,0 +1,43 @@
+ORIGINAL COLLECTION RECORD
+==========================
+
+OBSERVATION ID: OR-17
+CLUSTER: TIDE-4
+RECORD TYPE: raw_sensor_observation
+
+COLLECTION TIMESTAMP:
+2024-06-11T09:14:00Z
+
+SOURCE CHANNEL:
+SENSOR-NODE-04
+
+SENSOR SEQUENCE:
+TS-441
+
+OBSERVED MARKER:
+K-17
+
+PAYLOAD FINGERPRINT:
+7F2A91C0
+
+RECORD STATUS:
+PRESERVED
+
+ANALYST NOTES
+-------------
+
+The marker K-17 was observed during the collection window.
+
+The payload fingerprint was recorded and preserved
+without modification.
+
+No verified operator identity was established.
+
+No direct attribution to GROUP K was included in the
+original sensor observation.
+
+This record contains raw collection information only.
+Any subsequent attribution or interpretation must be
+supported by additional evidence.
+
+END OF RECORD

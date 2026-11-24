@@ -1,0 +1,21 @@
+RECOVERED CALL TRANSCRIPT
+CASE: T4-EXT-03
+CALL TYPE: OUTGOING
+TIMESTAMP: 2025-04-27 20:11:06 UTC+1
+DURATION: 00:00:47
+
+PERSON A: I'm leaving now.
+
+PERSON B: How long?
+
+PERSON A: Around twenty-five minutes on foot.
+         A little more if I get lost.
+
+PERSON B: Same place as before?
+
+PERSON A: No. I'm going into the old quarter.
+         You know, where the city's oldest lessons began.
+
+PERSON B: Understood. Don't be late.
+
+[CALL TERMINATED]

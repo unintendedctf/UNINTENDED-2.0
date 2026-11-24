@@ -1,0 +1,12 @@
+object_id,object_type,cluster_id,created_utc,sensor_sequence,payload_fingerprint,parent_object_id,storage_note
+OBJ-110,raw_collection,TIDE-4,2024-06-11T09:14:00Z,TS-441,7F2A91C0,,original_sensor_capture
+OBJ-204,normalized_export,TIDE-4,2024-06-14T13:10:00Z,TS-441,7F2A91C0,OBJ-110,standardized_report_export
+OBJ-319,partner_relay,TIDE-4,2024-06-18T11:45:00Z,TS-441,7F2A91C0,OBJ-204,partner_import_package
+OBJ-411,external_review_bundle,TIDE-4,2024-06-22T15:05:00Z,TS-441,7F2A91C0,OBJ-319,review_material_bundle
+OBJ-501,raw_collection,ORBIT,2024-06-10T08:20:00Z,ORB-221,A9C41120,,unrelated_sensor_capture
+OBJ-502,normalized_export,ORBIT,2024-06-12T10:30:00Z,ORB-221,A9C41120,OBJ-501,standardized_export
+OBJ-503,raw_collection,VEIL,2024-06-09T12:00:00Z,VEIL-082,C8D20071,,unrelated_sensor_capture
+OBJ-504,partner_relay,VEIL,2024-06-15T09:40:00Z,VEIL-082,C8D20071,OBJ-503,partner_import_package
+OBJ-505,raw_collection,EMBER,2024-06-13T16:20:00Z,EMB-310,1A6E930F,,unrelated_sensor_capture
+OBJ-506,normalized_export,EMBER,2024-06-16T14:10:00Z,EMB-310,1A6E930F,OBJ-505,standardized_export
+OBJ-507,archive_copy,TIDE-4,2024-06-24T08:30:00Z,TS-441,7F2A91C0,OBJ-411,late_archive_copy

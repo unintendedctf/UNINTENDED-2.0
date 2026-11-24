@@ -1,0 +1,41 @@
+INTELLIGENCE REPORT
+===================
+
+REPORT ID: RPT-B
+TITLE: Partner Telemetry Corroboration
+AUTHOR: M. Hale
+PUBLISHED: 2024-06-19T16:30:00Z
+CLASSIFICATION: INTERNAL
+
+SUMMARY
+-------
+
+A partner intelligence feed has reportedly provided
+additional telemetry supporting the existing TIDE-4
+attribution to GROUP K.
+
+The partner material is registered under the source
+handle PARTNER-204.
+
+COLLECTION DETAILS
+------------------
+
+Source Handle: PARTNER-204
+Collection Window: 2024-06-11T09:14:00Z
+Sensor Sequence: TS-441
+Marker: K-17
+Payload Fingerprint: 7F2A91C0
+Cluster: TIDE-4
+
+ASSESSMENT
+----------
+
+The partner material is considered a separate source
+of corroboration for the TIDE-4 assessment.
+
+The matching sequence and payload fingerprint are
+consistent with the previously reported activity.
+
+CONFIDENCE: HIGH
+
+END OF REPORT

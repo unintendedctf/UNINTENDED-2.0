@@ -1,0 +1,14 @@
+TICKET:        TI-2026-1005-HFS
+RECEIVED:      2026-10-05 (UTC)
+SOURCE:        Edge honeypot feed - rule "HFS session-forgery probe"
+PRODUCT:       Rejetto HFS (HTTP File Server), TypeScript 3.x branch
+IDENTIFIER:    CVE-2026-61500
+OBSERVED:      Low-volume reconnaissance from a single IP
+               registered to a Chinese carrier. Targets were
+               honeypots in Japan and the United States.
+POST-EXPLOIT:  None observed.
+
+LEGACY NOTE:   A 2024 intrusion on an old HFS 2.x server left behind
+               this sample. Origin of the hash was not recorded.
+
+  MD5  4383b1ea54a59d27e5e6b3122b3dadb2
