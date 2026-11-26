@@ -13,7 +13,7 @@ A threat-intelligence fusion cell has detected a pattern of suspicious HTTP requ
 
 Initial triage suggests the fault lies beneath the application layer, inside the server-side runtime itself. The cell must determine the vulnerability class, reconstruct its technical mechanism from public research and source-code changes, establish the disclosure and exploitation timeline, and produce defensible mitigation guidance. Several public advisories and research publications exist, but they are scattered across vendor notices, GitHub security advisories, code commits, and threat-intelligence blogs. Some early reporting was later retracted. The investigation must distinguish verified technical facts from noise.
 
-[Task](attachments/borrowed-voice/operation_broken_hourglass.html)
+[Task (download this file)](attachments/borrowed-voice/operation_broken_hourglass.html)
 
 **Author:** Si.ROBOT
 
