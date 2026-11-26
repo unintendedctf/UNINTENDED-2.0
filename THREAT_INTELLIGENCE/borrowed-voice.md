@@ -15,7 +15,7 @@ Your lead writes in the IR channel:
 *"Reputation says clean, behaviour says otherwise. Identify what this is, how it got in, how it talks to its operator, and what we should hunt for on the devices. Check the vulnerability side too, because we need to justify an emergency patch window. Use Incident.txt."
 *
 
-[nc 51.20.190.174 5008]
+[Task](attachments/borrowed-voice/borrowed_voice.html)
 
 **Author:** Si.ROBOT
 

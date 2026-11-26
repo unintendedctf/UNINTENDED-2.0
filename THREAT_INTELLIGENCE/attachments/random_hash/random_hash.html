@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random Hash — Threat Intelligence Challenge</title>
+<style>
+:root{color-scheme:dark;--bg:#090611;--panel:#130d20;--panel2:#1b1230;--purple:#9b5cff;--bright:#c49aff;--text:#eee8f7;--muted:#a99bbd;--border:#382653;--red:#ff657a;--green:#65e6a5}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#2b1550 0%,#10091b 42%,var(--bg) 75%);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text);display:grid;place-items:center;padding:24px}
+.shell{width:min(760px,100%)}
+.brand{color:var(--bright);font-size:12px;letter-spacing:3px;text-transform:uppercase;margin:0 0 12px}
+h1{font-size:clamp(26px,5vw,40px);margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 24px;line-height:1.6}
+.panel{background:linear-gradient(145deg,rgba(27,18,48,.97),rgba(15,10,25,.98));border:1px solid var(--border);border-radius:18px;padding:clamp(20px,4vw,32px);box-shadow:0 22px 80px #0008}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:13px;margin-bottom:16px}
+.progress{height:5px;background:#30213f;border-radius:9px;overflow:hidden;margin-bottom:26px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#7440c8,#c49aff);transition:width .25s}
+.question{font-size:19px;line-height:1.55;white-space:pre-wrap;margin:0 0 22px}
+input{width:100%;padding:15px 16px;border:1px solid #594071;border-radius:10px;background:#0b0712;color:var(--text);font-size:16px;outline:none}
+input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9b5cff25}
+button{margin-top:14px;width:100%;border:0;border-radius:10px;padding:14px;background:linear-gradient(100deg,#7540c7,#a66bff);color:white;font-size:15px;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(1.1)}button:disabled{opacity:.5;cursor:not-allowed}
+.feedback{min-height:25px;margin:14px 0 0;font-size:14px;color:var(--muted)}
+.feedback.good{color:var(--green)}.feedback.bad{color:var(--red)}
+.notice{font-size:12px;color:var(--muted);line-height:1.6;margin-top:22px;border-top:1px solid var(--border);padding-top:16px}
+.center{text-align:center;padding:12px 0}
+.flag{margin-top:18px;padding:16px;background:#0a0710;border:1px dashed var(--purple);border-radius:10px;color:#d9c2ff;overflow-wrap:anywhere;font-family:ui-monospace,monospace}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main class="shell">
+  <p class="brand">UNINTENDED CTF · TASK N5</p>
+  <h1>Random Hash</h1>
+  <p class="sub">Threat Intelligence Challenge. Answer each question exactly as required to unlock the flag.</p>
+  <section class="panel" id="challenge">
+    <div class="topline"><span id="counter">Question 1 of 17</span><span id="attempts">Attempts left: 3</span></div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p class="question" id="question"></p>
+    <form id="answerForm">
+      <input id="answer" type="text" autocomplete="off" spellcheck="false" placeholder="Enter your answer..." autofocus>
+      <button id="submit" type="submit">Submit answer</button>
+    </form>
+    <p class="feedback" id="feedback" aria-live="polite"></p>
+    <p class="notice">WARNING: Answers must match EXACTLY (capitalization, spaces, symbols and formatting). You have exactly 3 attempts per question. Three incorrect attempts will terminate the session.</p>
+  </section>
+  <section class="panel hidden" id="result">
+    <div class="center">
+      <p class="brand">CHALLENGE COMPLETE</p>
+      <h1 id="resultTitle">Congratulations!</h1>
+      <p class="sub" id="resultText">You completed Task N5.</p>
+      <div class="flag" id="flag"></div>
+    </div>
+    <button onclick="location.reload()">Restart challenge</button>
+  </section>
+</main>
+<script>
+const DATA = {"questions": [{"q": "Q01: What type of encryption for this hash?", "h": "b3abe5d8c69b38733ad57ea75e83bcae42bbbbac75e3a5445862ed2f8a2cd677"}, {"q": "Q02: What's the file format?", "h": "679e0f3cda397a79ff4a986bc72246af8197f541111dcefbc35d6f78b52048be"}, {"q": "Q03: What's the full file name?", "h": "b187bf11246836bfc7b7cb9372a03852df2c03f2be6e341004b2ef6b3efc2be5"}, {"q": "Q04: What is the First Seen Date (YYYY-MM-DD)?", "h": "af40659fc9f7a95a6d28bf85dff7f9e3865db1fa6117e171a314718eb4593b4d"}, {"q": "Q05: What is the First Seen Time in UTC (HH:MM:SS)?", "h": "1fcd6bedeaf58daa2a7f0d63f80de4768dc1005cf843b76487086ffb8fe82b79"}, {"q": "Q06: What is the Last Seen Date (YYYY-MM-DD)?", "h": "af40659fc9f7a95a6d28bf85dff7f9e3865db1fa6117e171a314718eb4593b4d"}, {"q": "Q07: What is the Last Seen Time in UTC (HH:MM:SS)?", "h": "a455036a5272f50c4de6c588a9c1aec62270b0968ba602e9e672867107b0088d"}, {"q": "Q08: What is the Last Seen Time in UTC (HH:MM:SS)?", "h": "a455036a5272f50c4de6c588a9c1aec62270b0968ba602e9e672867107b0088d"}, {"q": "Q09: What is the Origine Country?", "h": "1ed8c7e56c947bebc0cfcf88c4ea0f02c944568f71df893a99970e4f0c78cddc"}, {"q": "Q10: Who is the reporter?", "h": "d0fce12e8debe2e900a231e408473668247a83aa8caaefc4b787e84854433964"}, {"q": "Q11: According to FileScan.IO, What is the threat level?", "h": "c4495da75095c64bf4e0587e45d7426f496ca4fc9fe72111715005361cfe0041"}, {"q": "Q12: What is the Verdict?", "h": "55f8041dae8a322bd380bf6245b3dad0e27a420f4440954d1cd4eec92a003dd5"}, {"q": "Q13: According to IOCs, What is the IP?", "h": "94b963330bd0c4897215d76fb240749b7b4b6f9166ccf6273022f2cd47bd5ac9"}, {"q": "Q14: What is the Author Email Address?", "h": "760cffa5385921c8a335d0a60694f1fa3c13341d9d273aa66469794f0f6c8f1a"}, {"q": "Q15: The Author Nickname?", "h": "f210c417fdcb824d40462af08ffd6e2c1a9494d668b994bc36900ba7f38e5fc8"}, {"q": "Q16: What is the Malware Family of this file?", "h": "8e3766cd31da57a82773730b2f3f42a345867ae10ab63d24c3b4134d627e8d13"}, {"q": "Q17: What is the first YARA Rule name?", "h": "a431453602a8e45101cf5d57350381953df3654156cf16cad81d5183ad9e24db"}], "flag": "VW5pbnRlbmRlZHtZYTNUMUtfUzQ3NF9CUk99"};
+let index = 0, attempts = 3, ended = false;
+const $ = id => document.getElementById(id);
+async function sha256(value){
+  const bytes = new TextEncoder().encode(value);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2,'0')).join('');
+}
+function render(){
+  $('counter').textContent = `Question ${index+1} of ${DATA.questions.length}`;
+  $('attempts').textContent = `Attempts left: ${attempts}`;
+  $('bar').style.width = `${(index/DATA.questions.length)*100}%`;
+  $('question').textContent = DATA.questions[index].q;
+  $('answer').value = '';
+  $('feedback').textContent = '';
+  $('feedback').className = 'feedback';
+  $('answer').disabled = false;
+  $('submit').disabled = false;
+  $('answer').focus();
+}
+function terminate(){
+  ended = true;
+  $('question').textContent = 'Session terminated. You failed this question 3 times.';
+  $('attempts').textContent = 'Attempts left: 0';
+  $('feedback').textContent = 'Reconnect to restart from Question 1.';
+  $('feedback').className = 'feedback bad';
+  $('answer').disabled = true;
+  $('submit').disabled = true;
+}
+function complete(){
+  $('challenge').classList.add('hidden');
+  $('result').classList.remove('hidden');
+  $('bar').style.width = '100%';
+  $('flag').textContent = new TextDecoder().decode(Uint8Array.from(atob(DATA.flag), c => c.charCodeAt(0)));
+}
+$('answerForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  if(ended) return;
+  const value = $('answer').value;
+  $('submit').disabled = true;
+  const digest = await sha256(value);
+  if(digest === DATA.questions[index].h){
+    $('feedback').textContent = 'Correct!';
+    $('feedback').className = 'feedback good';
+    index++;
+    if(index >= DATA.questions.length){
+      $('bar').style.width = '100%';
+      setTimeout(complete, 450);
+    } else {
+      attempts = 3;
+      setTimeout(render, 450);
+    }
+  } else {
+    attempts--;
+    $('attempts').textContent = `Attempts left: ${attempts}`;
+    if(attempts > 0){
+      $('feedback').textContent = 'Incorrect. Exact formatting required. Try again.';
+      $('feedback').className = 'feedback bad';
+      $('submit').disabled = false;
+      $('answer').focus();
+    } else {
+      terminate();
+    }
+  }
+});
+render();
+</script>
+</body>
+</html>

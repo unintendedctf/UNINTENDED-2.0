@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090711">
+<title>Hypervisor Under Siege | Threat Intelligence Challenge</title>
+<style>
+:root{--bg:#090711;--panel:#12101e;--purple:#9b5cff;--text:#f4f0ff;--muted:#aaa3bf;--line:#302747;--good:#55d6a1;--bad:#ff6685}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#7a41cc2e,transparent 42%),radial-gradient(ellipse at 100% 100%,#4e278c24,transparent 40%),var(--bg);color:var(--text);font:15px/1.6 Inter,Segoe UI,Arial,sans-serif;display:flex;justify-content:center;padding:32px 16px}
+.wrap{width:min(820px,100%)}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font:12px ui-monospace,monospace;letter-spacing:.12em}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--good);margin-right:8px;box-shadow:0 0 12px var(--good)}
+header{margin:42px 0 26px}.kicker{color:#c4a6ff;font:12px ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase}
+h1{font-size:clamp(32px,7vw,54px);line-height:1.08;margin:10px 0 12px;letter-spacing:-.04em}h1 span{color:var(--purple)}
+.sub{color:var(--muted);max-width:650px;margin:0}
+.panel{background:linear-gradient(145deg,#181528f7,#0f0e1af7);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,32px);box-shadow:0 22px 70px #0007}
+.meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font:12px ui-monospace,monospace;margin-bottom:14px}
+.track{height:6px;background:#29233a;border-radius:99px;overflow:hidden;margin-bottom:28px}.fill{height:100%;width:0;background:linear-gradient(90deg,#6e3bd1,#c19aff);transition:width .25s}
+.qnum{color:#c19aff;font:12px ui-monospace,monospace;letter-spacing:.16em}
+h2{font-size:clamp(19px,3.8vw,24px);line-height:1.45;margin:9px 0 22px;white-space:pre-line;overflow-wrap:anywhere}
+input{width:100%;padding:16px 17px;background:#0b0a13;border:1px solid #40345a;border-radius:10px;color:var(--text);font-size:16px;outline:none}
+input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9b5cff22}input::placeholder{color:#716b82}
+.actions{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+button{border:0;border-radius:10px;padding:13px 22px;background:linear-gradient(135deg,#a66aff,#713fd0);color:white;font-weight:700;font-size:14px;cursor:pointer}
+button:hover{filter:brightness(1.1)}button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#211b31;border:1px solid #40345a;color:#d8c9f4}
+.feedback{min-height:26px;margin-top:14px;font-size:13px;color:var(--muted)}.feedback.bad{color:var(--bad)}.feedback.good{color:var(--good)}
+.note{font-size:12px;color:var(--muted);margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.hidden{display:none!important}.success,.locked{text-align:center;padding:24px 0 8px}
+.symbol{font-size:42px;color:var(--good)}.flag{margin:20px auto 0;padding:16px;background:#0b0a13;border:1px solid #4b3b68;border-radius:10px;color:#d9c2ff;font:14px ui-monospace,monospace;overflow-wrap:anywhere;user-select:all}
+footer{text-align:center;color:#716b82;font:11px ui-monospace,monospace;margin:20px 0 0;letter-spacing:.08em}
+@media(max-width:480px){body{padding:20px 12px}header{margin:32px 0 22px}.panel{border-radius:14px}.meta{font-size:10px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="topline"><span><i class="dot"></i>UNINTENDED CTF</span><span>TASK N4 // THREAT INTELLIGENCE</span></div>
+  <header>
+    <div class="kicker">Investigation // Task N4</div>
+    <h1>Hypervisor <span>Under Siege</span></h1>
+    <p class="sub">Trace the intrusion across the vCenter appliance, uncover the persistence mechanisms, and reconstruct the ESXi ransomware operation. Exact answers are required.</p>
+  </header>
+  <section class="panel">
+    <div class="meta"><span id="progressText">QUESTION 01 / 23</span><span id="attemptText">ATTEMPTS LEFT: 3</span></div>
+    <div class="track"><div class="fill" id="progressFill"></div></div>
+    <div id="questionArea">
+      <div class="qnum" id="questionNumber">QUESTION 01</div>
+      <h2 id="questionText"></h2>
+      <form id="answerForm">
+        <input id="answerInput" type="text" placeholder="Enter your answer..." autocomplete="off" spellcheck="false">
+        <div class="actions">
+          <button id="submitBtn" type="submit">SUBMIT ANSWER <span aria-hidden="true">→</span></button>
+          <span class="feedback" id="feedback" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
+    <div class="locked hidden" id="lockedArea">
+      <div class="kicker">Access denied</div><h2>Session terminated</h2>
+      <p class="sub" style="margin:0 auto">You used all three attempts for this question. Restart to begin again from Question 1.</p>
+      <div class="actions" style="justify-content:center"><button class="secondary" onclick="restart()">RESTART CHALLENGE</button></div>
+    </div>
+    <div class="success hidden" id="successArea">
+      <div class="symbol">✓</div><div class="kicker">Investigation completed</div>
+      <h2>All 23 indicators verified.</h2>
+      <p class="sub" style="margin:0 auto">Congratulations! You completed Task N4.</p>
+      <div class="flag" id="flagOutput"></div>
+      <div class="actions" style="justify-content:center"><button class="secondary" onclick="restart()">PLAY AGAIN</button></div>
+    </div>
+    <div class="note">RULES: 3 attempts per question. Answers are checked exactly as entered (case, spaces, symbols and formatting). A failed question ends the session.</div>
+  </section>
+  <footer>UNINTENDED // HYPERVISOR UNDER SIEGE // END OF TRANSMISSION</footer>
+</main>
+<script>
+"use strict";
+const QUESTIONS = [
+  "Q01: Which ransomware group is named in the ransom notes?",
+  "Q02: The ESXi encryptor's command-line style resembles a known family. SentinelOne describes the group from Q01 as a derivative of which ransomware family?",
+  "Q03: Which leaked source code (September 2021) made ESXi lockers accessible to low-skilled operators, with at least ten families reusing it?",
+  "Q04: The first persistence layer on the compromised vCenter appliance used the endpoint agent of a legitimate remote-management platform. What is the name of the platform (not the agent)?",
+  "Q05: The second persistence layer was a reverse tunnel. Give the tool name and version exactly as found in the strings of the binary.\nFormat: Name vX.Y.Z",
+  "Q06: What is the exact name of the systemd service created on the VCSA to masquerade as VMware housekeeping?",
+  "Q07: The tunnel's C2 domain is a one-character typosquat of which legitimate domain?",
+  "Q08: After the attacker logged in as root over SSH to the VCSA, how many seconds passed before MeshAgent was fetched and deployed?",
+  "Q09: Which Veeam CVE mentioned in the report is absent from CISA KEV at publication time and, per Veeam, only affects domain-joined backup servers?",
+  "Q10: Which vCenter feature, intended to capture and enforce configuration across ESXi hosts, was abused to enable SSH on target hosts?",
+  "Q11: Using the Host Profile manipulation table, how many seconds elapsed between the initial host configuration read (T+0) and TSM-SSH reaching RUNNING state?",
+  "Q12: Which ESXi log file stores the number of running VMs each hour and showed the count dropping to zero on the disaster-recovery host?",
+  "Q13: The auth.log exposed a client identifier tied to which SSH client library from Bitvise?",
+  "Q14: What is the name of the Windows service used by the remote-management agent, listed in the incident indicators?",
+  "Q15: Which argument was used to run the payload validation stage about three hours before final detonation?",
+  "Q16: In the detonation command, which parameter was assessed with medium confidence as including system files, based on comparison with publicly documented BlackNevas/Trigona behavior?",
+  "Q17: Across all VMs on the disaster-recovery host, within how many seconds did they all stop?",
+  "Q18: Which artifact marker, present across datastores, supports the conclusion that the /wipe option performed destructive overwriting?",
+  "Q19: In the report's table of virtualization vulnerabilities, which CVE is the only one with KEV status \"No\"?",
+  "Q20: Which CVE, tied to the ESX Admins group behavior, was exploited by Akira and Black Basta to obtain full ESXi administration?",
+  "Q21: According to the report's MITRE ATT&CK mapping, which sub-technique ID covers the persistence of Ligolo-ng as the vmware-vdma service on the VCSA?",
+  "Q22: The report maps the disruption of backup services and recovery infrastructure before production impact to ATT&CK technique T1490. What is the name of this technique?",
+  "Q23: Which ATT&CK sub-technique ID is marked as not observed in this incident but relevant for ESXi, with the report citing the vpxuser account used by vCenter for host management as the example?"
+];
+const ANSWER_HASHES = [
+  "8a4a6b5529ae3dec4049f6feb94b41658d27cad95805f78c319a935fa6f6ff32",
+  "b1a96538fdf66bc9ad1c3ca7cc61dda223b30cf4af6e23613bd156070aa267f1",
+  "6b1f2d6cd011dbf661a78ca7edcb94304b2f3c89ad1b3cf50ea4711fd37da320",
+  "0a9c5247767ece06421c4752e8dc68e6a48c67982cb2c40fe11b4560f269eecd",
+  "96a32adffe0b9bfb2e9624d8046c9c1d58e5c865c7210bd06429a9dc7bcdbea2",
+  "e58959c55156d8bd3e02fccf01258a0868aa69d47109e297cdb70be0813aedfa",
+  "067a3ff791863417522f914224a554a89078d33c9a0f890cb6f541439e81c848",
+  "44cb730c420480a0477b505ae68af508fb90f96cf0ec54c6ad16949dd427f13a",
+  "73d1b3d00bf4e8c3b9e8e69eb0589fee26774df464aa24af3e9d1080703bc525",
+  "93cc9a93d9d43eae6da56b9ad42765daec2de0fd7fd25b44491696e8856680ed",
+  "e9ad42e2c3f4805614f568186b0282219cf7350b7707f2036405835916e3a65a",
+  "48e0dafa844ce8e9aeeed6d3c9b119b7ceaede46fd1a08ded9ce035cd9f2f369",
+  "5e303cc084578d7d87bede8ed3f7b964acccb1747630da86d00bb11f60324b24",
+  "d2960debc90cfab9eef27d0f387a0892a9bd1e9f1ea30d6745044538dc774dc7",
+  "207f2ad11d2f686693e0b852ddb1abeb7584bea4a366c1325d201c3954e7d295",
+  "40d2241166843c31b77f52396762f2da06d9d1895ecc2eeb4a2384b521914345",
+  "535fa30d7e25dd8a49f1536779734ec8286108d115da5045d77f3b4185d8f790",
+  "8c600c01646e5c57f6aba977ccec5d988cb23d61a22f261104c8b7fb519e3435",
+  "3a50a00c9c94776b5ceb2f05b7244ba1e534445ff02118ad67070b0c5b6c226b",
+  "37a7bbc8e213a2d8079d92c15505421e86b3678270b5cfec4a800ec8c306281c",
+  "5ffa3d32c9ac8d66eb0ff0a3144c28b8a1cdd483cfb9cb7107326092aee704bd",
+  "84fa6f8f346ee4b4724e26f324a80d8c744668aa1e88e16f7a81d9fd52a3a8ad",
+  "2e119b3941a1e4257b704f636b46445316d5d51cf9c092933c4e6bc905f1124f"
+];
+// Base64 is obfuscation only, not encryption. The flag can be recovered from this file.
+const ENCODED_FLAG = "VW5pbnRlbmRlZHtWMVJUVTRMX0JMNENLTjNWNFNfSDBTVF9QUjBGMUwzfQ==";
+let current = 0, attempts = 3, ended = false;
+const $ = id => document.getElementById(id);
+const toHex = buffer => Array.from(new Uint8Array(buffer)).map(b => b.toString(16).padStart(2,"0")).join("");
+async function sha256(value) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return toHex(digest);
+}
+function render() {
+  $("progressText").textContent = `QUESTION ${String(current+1).padStart(2,"0")} / ${QUESTIONS.length}`;
+  $("attemptText").textContent = `ATTEMPTS LEFT: ${attempts}`;
+  $("progressFill").style.width = `${current/QUESTIONS.length*100}%`;
+  $("questionNumber").textContent = `QUESTION ${String(current+1).padStart(2,"0")}`;
+  $("questionText").textContent = QUESTIONS[current];
+  $("answerInput").value = ""; $("answerInput").disabled = false; $("submitBtn").disabled = false;
+  $("feedback").textContent = ""; $("feedback").className = "feedback"; $("answerInput").focus();
+}
+$("answerForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (ended) return;
+  const input = $("answerInput"), button = $("submitBtn"), answer = input.value;
+  input.disabled = true; button.disabled = true; $("feedback").textContent = "Verifying...";
+  try {
+    const digest = await sha256(answer);
+    if (digest === ANSWER_HASHES[current]) {
+      $("feedback").textContent = "Correct! Evidence confirmed.";
+      $("feedback").className = "feedback good";
+      current++;
+      if (current === QUESTIONS.length) {
+        ended = true; $("questionArea").classList.add("hidden"); $("successArea").classList.remove("hidden");
+        $("progressText").textContent = "INVESTIGATION COMPLETE";
+        $("attemptText").textContent = "23 / 23 VERIFIED"; $("progressFill").style.width = "100%";
+        $("flagOutput").textContent = atob(ENCODED_FLAG);
+      } else {
+        attempts = 3; setTimeout(render, 650);
+      }
+    } else {
+      attempts--; $("attemptText").textContent = `ATTEMPTS LEFT: ${attempts}`;
+      if (attempts === 0) {
+        ended = true; $("questionArea").classList.add("hidden"); $("lockedArea").classList.remove("hidden");
+      } else {
+        $("feedback").textContent = `Incorrect. Exact formatting required. ${attempts} attempt(s) left.`;
+        $("feedback").className = "feedback bad";
+        input.disabled = false; button.disabled = false; input.value = ""; input.focus();
+      }
+    }
+  } catch (error) {
+    $("feedback").textContent = "SHA-256 is unavailable. Open this page over HTTPS or localhost in a modern browser.";
+    $("feedback").className = "feedback bad"; input.disabled = false; button.disabled = false;
+  }
+});
+function restart() {
+  current = 0; attempts = 3; ended = false;
+  $("lockedArea").classList.add("hidden"); $("successArea").classList.add("hidden"); $("questionArea").classList.remove("hidden");
+  render();
+}
+render();
+</script>
+</body>
+</html>

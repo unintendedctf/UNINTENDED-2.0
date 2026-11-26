@@ -13,7 +13,7 @@ A threat-intelligence fusion cell has been called in after a mid-size organizati
 
 The cell must reconstruct the intrusion from public incident-response research: how the attacker established persistence on the management plane, how legitimate configuration tooling was turned into an access path, how the destructive payload was staged, validated and detonated, and which telemetry exposes each step. Several details are scattered across timelines, tables and indicator lists, and some values must be computed or cross-referenced rather than read directly. Answers are case-sensitive and must be given as written in the report; defanged indicators must be re-fanged and numeric answers are plain integers.
 
-[nc 51.20.190.174 5011]
+[Task](attachments/borrowed-voice/hypervisor_under_siege.html)
 
 **Author:** Si.ROBOT
 

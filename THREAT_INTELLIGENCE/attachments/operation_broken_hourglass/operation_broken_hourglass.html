@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090711">
+<title>Operation Broken Hourglass | Threat Intelligence Challenge</title>
+<style>
+:root{--bg:#090711;--panel:#12101e;--purple:#9b5cff;--text:#f4f0ff;--muted:#aaa3bf;--line:#302747;--good:#55d6a1;--bad:#ff6685}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#7a41cc2e,transparent 42%),radial-gradient(ellipse at 100% 100%,#4e278c24,transparent 40%),var(--bg);color:var(--text);font:15px/1.6 Inter,Segoe UI,Arial,sans-serif;display:flex;justify-content:center;padding:32px 16px}
+.wrap{width:min(820px,100%)}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font:12px ui-monospace,monospace;letter-spacing:.12em}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--good);margin-right:8px;box-shadow:0 0 12px var(--good)}
+header{margin:42px 0 26px}.kicker{color:#c4a6ff;font:12px ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase}
+h1{font-size:clamp(32px,7vw,54px);line-height:1.08;margin:10px 0 12px;letter-spacing:-.04em}h1 span{color:var(--purple)}
+.sub{color:var(--muted);max-width:650px;margin:0}
+.panel{background:linear-gradient(145deg,#181528f7,#0f0e1af7);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,32px);box-shadow:0 22px 70px #0007}
+.meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font:12px ui-monospace,monospace;margin-bottom:14px}
+.track{height:6px;background:#29233a;border-radius:99px;overflow:hidden;margin-bottom:28px}.fill{height:100%;width:0;background:linear-gradient(90deg,#6e3bd1,#c19aff);transition:width .25s}
+.qnum{color:#c19aff;font:12px ui-monospace,monospace;letter-spacing:.16em}
+h2{font-size:clamp(19px,3.8vw,24px);line-height:1.45;margin:9px 0 22px;white-space:pre-line;overflow-wrap:anywhere}
+input{width:100%;padding:16px 17px;background:#0b0a13;border:1px solid #40345a;border-radius:10px;color:var(--text);font-size:16px;outline:none}
+input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9b5cff22}input::placeholder{color:#716b82}
+.actions{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+button{border:0;border-radius:10px;padding:13px 22px;background:linear-gradient(135deg,#a66aff,#713fd0);color:white;font-weight:700;font-size:14px;cursor:pointer}
+button:hover{filter:brightness(1.1)}button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#211b31;border:1px solid #40345a;color:#d8c9f4}
+.feedback{min-height:26px;margin-top:14px;font-size:13px;color:var(--muted)}.feedback.bad{color:var(--bad)}.feedback.good{color:var(--good)}
+.note{font-size:12px;color:var(--muted);margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.hidden{display:none!important}.success,.locked{text-align:center;padding:24px 0 8px}
+.symbol{font-size:42px;color:var(--good)}.flag{margin:20px auto 0;padding:16px;background:#0b0a13;border:1px solid #4b3b68;border-radius:10px;color:#d9c2ff;font:14px ui-monospace,monospace;overflow-wrap:anywhere;user-select:all}
+footer{text-align:center;color:#716b82;font:11px ui-monospace,monospace;margin:20px 0 0;letter-spacing:.08em}
+@media(max-width:480px){body{padding:20px 12px}header{margin:32px 0 22px}.panel{border-radius:14px}.meta{font-size:10px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="topline"><span><i class="dot"></i>UNINTENDED CTF</span><span>TASK N3 // THREAT INTELLIGENCE</span></div>
+  <header>
+    <div class="kicker">Investigation // Task N3</div>
+    <h1>Operation Broken <span>Hourglass</span></h1>
+    <p class="sub">Trace the PHP vulnerabilities, reconstruct the research timeline, and follow the exploitation campaign. Exact answers are required.</p>
+  </header>
+  <section class="panel">
+    <div class="meta"><span id="progressText">QUESTION 01 / 36</span><span id="attemptText">ATTEMPTS LEFT: 3</span></div>
+    <div class="track"><div class="fill" id="progressFill"></div></div>
+    <div id="questionArea">
+      <div class="qnum" id="questionNumber">QUESTION 01</div>
+      <h2 id="questionText"></h2>
+      <form id="answerForm">
+        <input id="answerInput" type="text" placeholder="Enter your answer..." autocomplete="off" spellcheck="false">
+        <div class="actions">
+          <button id="submitBtn" type="submit">SUBMIT ANSWER <span aria-hidden="true">→</span></button>
+          <span class="feedback" id="feedback" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
+    <div class="locked hidden" id="lockedArea">
+      <div class="kicker">Access denied</div><h2>Session terminated</h2>
+      <p class="sub" style="margin:0 auto">You used all three attempts for this question. Restart to begin again from Question 1.</p>
+      <div class="actions" style="justify-content:center"><button class="secondary" onclick="restart()">RESTART CHALLENGE</button></div>
+    </div>
+    <div class="success hidden" id="successArea">
+      <div class="symbol">✓</div><div class="kicker">Investigation completed</div>
+      <h2>All 36 indicators verified.</h2>
+      <p class="sub" style="margin:0 auto">Congratulations! You completed Task N3.</p>
+      <div class="flag" id="flagOutput"></div>
+      <div class="actions" style="justify-content:center"><button class="secondary" onclick="restart()">PLAY AGAIN</button></div>
+    </div>
+    <div class="note">RULES: 3 attempts per question. Answers are checked exactly as entered (case, spaces, symbols and formatting). A failed question ends the session.</div>
+  </section>
+  <footer>UNINTENDED // OPERATION BROKEN HOURGLASS // END OF TRANSMISSION</footer>
+</main>
+<script>
+"use strict";
+const QUESTIONS = [
+  "Q01: Which GitHub Security Advisory identifier is associated with the out-of-memory corruption vulnerability in the PHP core?",
+  "Q02: Which GitHub Security Advisory identifier is associated with the stale global state vulnerability in the PHP core?",
+  "Q03: What CVSS v4.0 base score is assigned to the stale global state vulnerability?",
+  "Q04: Which CWE identifier is explicitly listed for both vulnerabilities as a use-after-free weakness?",
+  "Q05: What is the earliest PHP version confirmed to be affected by the vulnerabilities, according to Wiz Research?",
+  "Q06: Which researcher at the security firm Calif first discovered the vulnerability class on August 11, 2026, while working through OpenAI's \"Patch the Planet\" initiative?",
+  "Q07: Which three AI models did Wiz Research use during their investigation of the vulnerabilities? First Model:",
+  "Q08: Second Model:",
+  "Q09: Third Model:",
+  "Q10: On what date did Wiz Research report the vulnerabilities to the PHP security team?\n Format: DD-MM-YYYY",
+  "Q11: On what date did PHP acknowledge the reports and begin developing a coordinated fix? \n Format: DD-MM-YYYY",
+  "Q12: Which OpenAI researcher is credited alongside Ryan Austin (Calif) and Sagi Tzadik (Wiz) for their involvement in the research?",
+  "Q13: Which PHP source file contains the session upload-progress handler in which both vulnerabilities manifest?",
+  "Q14: Which C standard library function does PHP use for out-of-memory error handling, the misuse of which leads to memory corruption in the out-of-memory corruption vulnerability?",
+  "Q15: Which global state variable stores the unserializer bookkeeping that can become a dangling pointer after an out-of-memory condition?",
+  "Q16: Which executor global variable retains a fatal-error backtrace that can point to freed memory, contributing to the cross-request use-after-free in the stale global state vulnerability?",
+  "Q17: In the OPcache type confusion variant of the stale global state vulnerability, which process-local frontier variable is advanced during zend_accel_script_persist()?",
+  "Q18: What is the default value, in seconds, of the session.upload_progress.min_freq INI setting, which is relevant to the exploitation timing (per seconds)?",
+  "Q19: Which php-src commit is titled \"Avoid state corruption via bailout\" and fixes both vulnerabilities?",
+  "Q20: Which deployment configuration is considered highest risk for unauthenticated exploitation, according to CERT/CC?",
+  "Q21: In the \"StealMyBitcoin\" challenge, approximately how many hours did it take a researcher to succeed and publish a working proof-of-concept? \nFormat: ** hours",
+  "Q22: What low post_max_size value does CERT/CC recommend for applications that do not require file uploads, as a temporary mitigation for the out-of-memory corruption vulnerability?",
+  "Q23: Which INI directive must be set to 0 to mitigate the confirmed session paths for the stale global state vulnerability?",
+  "Q24: What is the CVE identifier for the separate session-handling flaw disclosed on October 23, 2026, which was not fixed by the October 21 emergency patches?",
+  "Q25: Which local privilege-escalation CVE was chained with PHP2Shell by attackers targeting 25 firewalls in a US government-affiliated environment, according to Dream Research?",
+  "Q26: On what date did CISA add the PHP2Shell vulnerabilities to its Known Exploited Vulnerabilities catalog?\n Format: DD-MM-YYYY",
+  "Q27: Which organization initially attributed a European government agency intrusion to PHP2Shell but retracted the attribution on October 25, 2026?",
+  "Q28: What was the FCEB remediation due date set by CISA for the PHP2Shell KEV entries?\n Format: DD-MM-YYYY",
+  "Q29: Which security firm discovered a weaponized PHP2Shell toolkit on a Japanese extortion operator's exposed server?",
+  "Q30: Who confirmed successful remote code execution against honeypot systems on October 24, 2026, providing evidence of active exploitation?",
+  "Q31: Which INI directive, available in PHP 8.5, can be set to 0 to block the confirmed fatal-backtrace path for the stale global state vulnerability?",
+  "Q32: According to NVISO, how many public GitHub repositories related to PHP2Shell existed as of late October 2026? (format: +****)",
+  "Q33: According to ThreatFox, which malware family is associated with indicators of compromise that have been observed in PHP2Shell exploitation campaigns?",
+  "Q34: What is the earliest \"first seen\" date for the malware?\nFormat: YYYY-MM-DD",
+  "Q35: Who is the reporter?",
+  "Q36: What is the IOC URL?"
+];
+const ANSWER_HASHES = [
+  "9a02b3b67cdd4e055d0f645340502533d57abf0cf7a812d3e52d908eeda0cd04",
+  "7160fb44f2525c60f03f51718d1c5935142b3f8808c5b79990611409ca445b6b",
+  "cbcc2089e2e9234a1b3800dd05d06511d356404e85a23a4a8b4bec2fc3d65a38",
+  "702fa1c6f3dfbf82c10ab576cb91f542ea84421a66f2f5448028ea772e80beb6",
+  "3b1fbb65810c822b40936c44c8829e1c68959b57cfee0416152f3a49d5ebba57",
+  "03ef926ba2fe936dae4ed04db38c095835f3c77be67e994f3b018e3efc4d0c94",
+  "023877df5f1955b17c9bfd35ce8017b808760d95f11a962959ce44caadc5bfa7",
+  "4ce5ae17197576b770e7e21d8115c0e0fd268f7ca5a53d5d0eead79e7cf5a541",
+  "4c15583ff6e2f48548ba79daccc43f1e793e382db4ccf3998adadf82e4c7cda8",
+  "99328915114f63b056b557ca54d9195d9095db7f71a227f91adf28e8432ec63e",
+  "74c9245142a270170c6cdcaf7e5842fb5f2aed5c43eddd6b5f457dbc1470d1c9",
+  "abf5029a1220cf9dfe163cec46b127f2eb0633a20feb3d825334c99fc152d1b9",
+  "22481788aee01357f8e628c9191632d127a78a2ea20cfbf9c3354cdc420d4ff2",
+  "131aec86c6b35e2afdfbfaa5d18dde122ef0e9b664e1346ab5f58c0c15ec681b",
+  "3b20756be36fb3d9a216c2cb2c5f7bc307dedd52a73869af9ca692cea19ca0e9",
+  "11ce225e2bcbe3c9607046979b6d35190da3cd3a47a751b33291c57443dff988",
+  "18e2c3b4893ce08121f90710fa0a84ef372d6c300a5f0a5fb1043882502655fd",
+  "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+  "a319be6a87750054370832f197bce10687f897b9ab20e14195ade2593523a5d3",
+  "2b1187f84db26f70b7dc60e87f92252ce1d856a88e8a6923f31d693d4f5688e4",
+  "593c5f6dac5310dc9d3fed0140dba88b881fe438f52382bedbe319e7bea8ffba",
+  "48de503fa3b2cc24ef523a8e2450bc8cae1d1f035caedee33d37a5d41b85dcab",
+  "b8fc28e99f37fce76c7b76e72e8c78fe740ace46f6ebc2fe01e903339825c851",
+  "525ea490c9564026c66340544601156eee610c9f610faf5983acd02eb64fc1d7",
+  "ad833aa038c084052a729f8b94b972fb38284cbd63d64c40816cf567bb5f5222",
+  "dff5f51acb8cb7ba1cbe7c57ef1d21e84d4383770b1929be8482c5ff2c1f03d3",
+  "00f22fa83e1457fb7355e6577ebe23b3b3a128228eaf40a4a46b90eb145a1db3",
+  "7c2dd5dd97552df77f84e1e0ba40343b229b91412395d0e7a47d8799213cec02",
+  "a626949949d999401f72f0da874984a53f4baeb391705f9e8bca5b4bec981dc9",
+  "0e5bc6af331ddfe38c6d6efc1f61e686ac0a5f87722fb9acef3577f59a708b72",
+  "4cb35658ca5aa22cd5c0324458ac2b57d8ede5da8662f838367a28d670ee3e0f",
+  "9cdfdb679c32a0ddf789eb57e311954b2828a28b1ef959fec85d570d09fc0ec0",
+  "d24698bf58381351558e3dc9935aa29e18466a5e811960bcdc10ad9abe14f464",
+  "d9c30c036ec7536f670730bdbb5c8ed4d4be1a664b7bed5f2e4ba828d174734e",
+  "3cd37a2e00fdb5d1c99ac01051efb2e6557bd8b8187b63cbd9c77909beae8eca",
+  "4fcdc1a0d800ad9c65c9495d3a39bb19f07cd10308f2eb18cf3e3856282a742f"
+];
+// Base64 is obfuscation only, not encryption. The flag can be recovered from this file.
+const ENCODED_FLAG = "VW5pbnRlbmRlZHtQSFBfNUxFZzRfREV5UjR9";
+let current = 0, attempts = 3, ended = false;
+const $ = id => document.getElementById(id);
+const toHex = buffer => Array.from(new Uint8Array(buffer)).map(b => b.toString(16).padStart(2,"0")).join("");
+async function sha256(value) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return toHex(digest);
+}
+function render() {
+  $("progressText").textContent = `QUESTION ${String(current+1).padStart(2,"0")} / ${QUESTIONS.length}`;
+  $("attemptText").textContent = `ATTEMPTS LEFT: ${attempts}`;
+  $("progressFill").style.width = `${current/QUESTIONS.length*100}%`;
+  $("questionNumber").textContent = `QUESTION ${String(current+1).padStart(2,"0")}`;
+  $("questionText").textContent = QUESTIONS[current];
+  $("answerInput").value = ""; $("answerInput").disabled = false; $("submitBtn").disabled = false;
+  $("feedback").textContent = ""; $("feedback").className = "feedback"; $("answerInput").focus();
+}
+$("answerForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (ended) return;
+  const input = $("answerInput"), button = $("submitBtn"), answer = input.value;
+  input.disabled = true; button.disabled = true; $("feedback").textContent = "Verifying...";
+  try {
+    const digest = await sha256(answer);
+    if (digest === ANSWER_HASHES[current]) {
+      $("feedback").textContent = "Correct! Evidence confirmed.";
+      $("feedback").className = "feedback good";
+      current++;
+      if (current === QUESTIONS.length) {
+        ended = true; $("questionArea").classList.add("hidden"); $("successArea").classList.remove("hidden");
+        $("progressText").textContent = "INVESTIGATION COMPLETE";
+        $("attemptText").textContent = "36 / 36 VERIFIED"; $("progressFill").style.width = "100%";
+        $("flagOutput").textContent = atob(ENCODED_FLAG);
+      } else {
+        attempts = 3; setTimeout(render, 650);
+      }
+    } else {
+      attempts--; $("attemptText").textContent = `ATTEMPTS LEFT: ${attempts}`;
+      if (attempts === 0) {
+        ended = true; $("questionArea").classList.add("hidden"); $("lockedArea").classList.remove("hidden");
+      } else {
+        $("feedback").textContent = `Incorrect. Exact formatting required. ${attempts} attempt(s) left.`;
+        $("feedback").className = "feedback bad";
+        input.disabled = false; button.disabled = false; input.value = ""; input.focus();
+      }
+    }
+  } catch (error) {
+    $("feedback").textContent = "SHA-256 is unavailable. Open this page over HTTPS or localhost in a modern browser.";
+    $("feedback").className = "feedback bad"; input.disabled = false; button.disabled = false;
+  }
+});
+function restart() {
+  current = 0; attempts = 3; ended = false;
+  $("lockedArea").classList.add("hidden"); $("successArea").classList.add("hidden"); $("questionArea").classList.remove("hidden");
+  render();
+}
+render();
+</script>
+</body>
+</html>

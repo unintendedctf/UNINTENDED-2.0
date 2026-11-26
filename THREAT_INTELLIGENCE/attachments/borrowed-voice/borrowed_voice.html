@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090711">
+<title>Borrowed Voice | Threat Intelligence Challenge</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#090711; --panel:#11101d; --panel2:#171427; --purple:#9b5cff;
+  --purple2:#6e3bd1; --text:#f4f0ff; --muted:#aaa3bf; --line:#302747;
+  --good:#55d6a1; --bad:#ff6685;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:
+ radial-gradient(ellipse at 15% 0%,rgba(122,65,204,.18),transparent 42%),
+ radial-gradient(ellipse at 100% 100%,rgba(78,39,140,.14),transparent 40%),var(--bg);
+ color:var(--text);font:15px/1.6 Inter,Segoe UI,Arial,sans-serif;display:flex;justify-content:center;padding:32px 16px}
+.wrap{width:min(760px,100%)}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font:12px/1.4 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--good);margin-right:8px;box-shadow:0 0 12px var(--good)}
+header{margin:42px 0 26px}
+.kicker{color:#c4a6ff;font:12px ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase}
+h1{font-size:clamp(34px,7vw,56px);line-height:1.05;margin:10px 0 12px;letter-spacing:-.04em}
+h1 span{color:var(--purple)}
+.sub{color:var(--muted);max-width:590px;margin:0}
+.panel{background:linear-gradient(145deg,rgba(24,21,40,.97),rgba(15,14,26,.97));border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,32px);box-shadow:0 22px 70px #0007}
+.meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font:12px ui-monospace,monospace;margin-bottom:14px}
+.track{height:6px;background:#29233a;border-radius:99px;overflow:hidden;margin-bottom:28px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--purple2),#c19aff);transition:width .25s ease}
+.qnum{color:#c19aff;font:12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase}
+h2{font-size:clamp(20px,4vw,26px);line-height:1.3;margin:9px 0 22px}
+input{width:100%;padding:16px 17px;background:#0b0a13;border:1px solid #40345a;border-radius:10px;color:var(--text);font-size:16px;outline:none;transition:border .2s,box-shadow .2s}
+input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9b5cff22}
+input::placeholder{color:#716b82}
+.actions{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+button{border:0;border-radius:10px;padding:13px 22px;background:linear-gradient(135deg,#a66aff,#713fd0);color:white;font-weight:700;font-size:14px;cursor:pointer}
+button:hover{filter:brightness(1.1)}button:disabled{opacity:.45;cursor:not-allowed}
+.secondary{background:#211b31;border:1px solid #40345a;color:#d8c9f4}
+.feedback{min-height:26px;margin-top:14px;font-size:13px;color:var(--muted)}
+.feedback.bad{color:var(--bad)}.feedback.good{color:var(--good)}
+.note{font-size:12px;color:var(--muted);margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.hidden{display:none!important}
+.success{text-align:center;padding:20px 0 8px}
+.success .symbol{font-size:42px;color:var(--good)}
+.flag{margin:20px auto 0;padding:16px;background:#0b0a13;border:1px solid #4b3b68;border-radius:10px;color:#d9c2ff;font:14px ui-monospace,monospace;overflow-wrap:anywhere;user-select:all}
+.locked{text-align:center;padding:26px 0}
+footer{text-align:center;color:#716b82;font:11px ui-monospace,monospace;margin:20px 0 0;letter-spacing:.08em}
+@media(max-width:480px){body{padding:20px 12px}header{margin:32px 0 22px}.panel{border-radius:14px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="topline"><span><i class="dot"></i>UNINTENDED CTF</span><span>THREAT INTELLIGENCE</span></div>
+  <header>
+    <div class="kicker">Investigation // 01</div>
+    <h1>Borrowed <span>Voice</span></h1>
+    <p class="sub">Follow the indicators, connect the evidence, and complete the investigation. Exact answers are required.</p>
+  </header>
+
+  <section class="panel" id="challenge">
+    <div class="meta"><span id="progressText">QUESTION 01 / 17</span><span id="attemptText">ATTEMPTS LEFT: 3</span></div>
+    <div class="track"><div class="fill" id="progressFill"></div></div>
+    <div id="questionArea">
+      <div class="qnum" id="questionNumber">QUESTION 01</div>
+      <h2 id="questionText"></h2>
+      <form id="answerForm">
+        <input id="answerInput" type="text" placeholder="Enter your answer..." autocomplete="off" spellcheck="false" autofocus>
+        <div class="actions">
+          <button id="submitBtn" type="submit">SUBMIT ANSWER <span aria-hidden="true">→</span></button>
+          <span class="feedback" id="feedback" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
+    <div class="locked hidden" id="lockedArea">
+      <h2>Investigation terminated</h2>
+      <p class="sub">You have used all three attempts. Restart the challenge to try again from the beginning.</p>
+      <div class="actions" style="justify-content:center"><button class="secondary" onclick="restart()">RESTART CHALLENGE</button></div>
+    </div>
+    <div class="success hidden" id="successArea">
+      <div class="symbol">✓</div>
+      <div class="kicker">Investigation completed</div>
+      <h2>All indicators verified.</h2>
+      <p class="sub" style="margin:0 auto">You successfully completed Borrowed Voice.</p>
+      <div class="flag" id="flagOutput"></div>
+      <div class="actions" style="justify-content:center"><button class="secondary" onclick="restart()">PLAY AGAIN</button></div>
+    </div>
+    <div class="note">RULES: 3 attempts per question. Answers are checked exactly as entered. One incorrect answer consumes one attempt.</div>
+  </section>
+  <footer>UNINTENDED // BORROWED VOICE // END OF TRANSMISSION</footer>
+</main>
+<script>
+"use strict";
+
+// The prompts are editable. Replace their text if you want to use the exact wording
+// from your original Python challenge. Expected answers are stored as SHA-256 hashes.
+const QUESTIONS = [
+      'Identify the malware / tool name.',
+      'Find the associated CVE identifier.',
+      'What is the CVSS severity score?',
+      'Identify the affected firmware version.',
+      'What is the first relevant date?',
+      'What is the date of the later activity?',
+      'Confirm the second date found in the investigation.',
+      'Identify the relevant port number.',
+      'Find the filesystem path used by the malware.',
+      'Identify the relevant IP address.',
+      'Identify the STUN server hostname.',
+      'Find the autonomous system number (ASN).',
+      'Identify the IP address and port used by the relay.',
+      "Find the actor's / implant's identifying string.",
+      'Enter the SHA-256 indicator.',
+      'Identify the MITRE ATT&CK technique.',
+      'Identify the second MITRE ATT&CK technique.'
+];
+const ANSWER_HASHES = [
+      '97e6057c0da9d1316a90bf674ae3c329b4605e27e38bad7554e17aef9286028f',
+      'ecac0a7edd6259a18f518bbf51d72c7c98102dafb2b6d21740cc4492151103e3',
+      'fd263f51d2398f2219b7f31c9c964dc7eff00b31bab1a7b7e59426fd52500de0',
+      '3b6cc5644f757e2b23480336f83350bbe58adb57474c0ca278f4413210f9bc08',
+      'ed05b5263abbcbe6e635a60851563bb6b2241e81724019804145f59744955d23',
+      '5eafbd903142e6cde7e449b7361e577169c1f61bdce9d2620b167cc76d70223d',
+      '5eafbd903142e6cde7e449b7361e577169c1f61bdce9d2620b167cc76d70223d',
+      'd4e8301f721c67f3b4d9c79e246426254e92d29c5a1ff359bb07813a2fa0412f',
+      '5c918170baff408f38095d155a2d5df476e9a0ae58c5dacddeea8941bbb7fde9',
+      'd3e16c7f0c4da6c521558a12d0a6508cc862872f9e1acd017d62fc0f6395bb74',
+      'f1a470f20080cedef60625e119d6836f18b5dcfff9b383817ce6201651cd3fe3',
+      '851b8b9be9eba6099e917fd67e4521f5a9637d79d56d01bcf0c6ac1e962264e0',
+      '5747fcb4be6127e5b0ebc1aaa690be0ebbb86316e751be6f8b2759a8bcca5389',
+      '2ddf7e99a9d8b882e46f069b169ed9bbecb3af6273f8ccb6288127e0821601b8',
+      '89fdf1322064e250f83c9e091c76b0053fd16348cae0c760af1005294f0c4c83',
+      'b771138b0b1587e84089e08b0fb645cbb6608e8e617878dba1a42f39d764a764',
+      '955614f35c3f56d95bbcaf9c7393278903eef0b873936882ec782c22503064b6'
+];
+
+// The flag is Base64-encoded only to avoid displaying it plainly in the source.
+// This is obfuscation, NOT encryption or secure protection.
+const ENCODED_FLAG = "VW5pbnRlbmRlZHtHMDBHTDNfTDAwSzRMMUszX1NUNFQzTDM1NV9SM0w0WX0=";
+
+let current = 0;
+let attempts = 3;
+let ended = false;
+
+const $ = (id) => document.getElementById(id);
+const toHex = (buffer) => Array.from(new Uint8Array(buffer))
+  .map(b => b.toString(16).padStart(2, "0")).join("");
+
+async function sha256(value) {
+  const bytes = new TextEncoder().encode(value);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return toHex(digest);
+}
+
+function render() {
+  $("progressText").textContent = `QUESTION ${String(current + 1).padStart(2, "0")} / ${QUESTIONS.length}`;
+  $("attemptText").textContent = `ATTEMPTS LEFT: ${attempts}`;
+  $("progressFill").style.width = `${(current / QUESTIONS.length) * 100}%`;
+  $("questionNumber").textContent = `QUESTION ${String(current + 1).padStart(2, "0")}`;
+  $("questionText").textContent = QUESTIONS[current];
+  $("answerInput").value = "";
+  $("answerInput").disabled = false;
+  $("submitBtn").disabled = false;
+  $("feedback").textContent = "";
+  $("feedback").className = "feedback";
+  $("answerInput").focus();
+}
+
+$("answerForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (ended) return;
+
+  const input = $("answerInput");
+  const submit = $("submitBtn");
+  const typedAnswer = input.value; // No trimming or case conversion: exact match.
+  submit.disabled = true;
+  input.disabled = true;
+  $("feedback").textContent = "Verifying...";
+  $("feedback").className = "feedback";
+
+  try {
+    const digest = await sha256(typedAnswer);
+    if (digest === ANSWER_HASHES[current]) {
+      $("feedback").textContent = "Correct. Evidence confirmed.";
+      $("feedback").className = "feedback good";
+      current++;
+      if (current === QUESTIONS.length) {
+        ended = true;
+        $("questionArea").classList.add("hidden");
+        $("successArea").classList.remove("hidden");
+        $("progressText").textContent = "INVESTIGATION COMPLETE";
+        $("attemptText").textContent = "17 / 17 VERIFIED";
+        $("progressFill").style.width = "100%";
+        $("flagOutput").textContent = atob(ENCODED_FLAG);
+      } else {
+        attempts = 3;
+        setTimeout(render, 650);
+      }
+    } else {
+      attempts--;
+      $("attemptText").textContent = `ATTEMPTS LEFT: ${attempts}`;
+      if (attempts <= 0) {
+        ended = true;
+        $("questionArea").classList.add("hidden");
+        $("lockedArea").classList.remove("hidden");
+      } else {
+        $("feedback").textContent = `Incorrect answer. ${attempts} attempt(s) remaining.`;
+        $("feedback").className = "feedback bad";
+        input.disabled = false;
+        submit.disabled = false;
+        input.value = "";
+        input.focus();
+      }
+    }
+  } catch (error) {
+    $("feedback").textContent = "SHA-256 is unavailable. Open this page on HTTPS or localhost in a modern browser.";
+    $("feedback").className = "feedback bad";
+    input.disabled = false;
+    submit.disabled = false;
+  }
+});
+
+function restart() {
+  current = 0;
+  attempts = 3;
+  ended = false;
+  $("lockedArea").classList.add("hidden");
+  $("successArea").classList.add("hidden");
+  $("questionArea").classList.remove("hidden");
+  render();
+}
+
+render();
+</script>
+</body>
+</html>

@@ -19,7 +19,7 @@ Your manager wants a one-page enrichment brief before the 14:00 change-board mee
 - whether the same product has a history of exploitation, and what attackers did with it then,
 - how the behaviour maps to ATT&CK.
 
-[nc 51.20.190.174 5009]
+[Task](attachments/borrowed-voice/loaded_dice.html)
 
 **Author:** Si.ROBOT
 
