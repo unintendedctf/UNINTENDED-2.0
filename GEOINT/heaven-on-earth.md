@@ -3,7 +3,7 @@
 ---
 
 **Category:** GEOINT  
-**Points:** 498
+**Points:** 500
 
 ---
 

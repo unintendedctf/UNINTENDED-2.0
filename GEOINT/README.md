@@ -1,6 +1,6 @@
 # GEOINT
 
-> 20 challenges · 11598 initial points
+> 20 challenges · 11600 initial points
 
 [← Back to main index](../README.md)
 
@@ -11,7 +11,7 @@
 | [Beyond the Edge](./beyond-the-edge.md) | 700 |
 | [Bort](./bort.md) | 500 |
 | [camp](./camp.md) | 500 |
-| [Heaven on earth](./heaven-on-earth.md) | 498 |
+| [Heaven on earth](./heaven-on-earth.md) | 500 |
 | [LOST AIRPODS](./lost-airpods.md) | 500 |
 | [Mr bata](./mr-bata.md) | 500 |
 | [Official](./official.md) | 500 |

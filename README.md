@@ -22,14 +22,14 @@ This repository is a permanent, replayable copy of every challenge from **UNINTE
 | Category | Challenges | Initial points |
 |:---|---:|---:|
 | [CHAINS](./CHAINS/README.md) | 12 | 6900 |
-| [GEOINT](./GEOINT/README.md) | 20 | 11598 |
+| [GEOINT](./GEOINT/README.md) | 20 | 11600 |
 | [IMINT](./IMINT/README.md) | 4 | 2500 |
 | [MISC](./MISC/README.md) | 10 | 6100 |
 | [SOCMINT](./SOCMINT/README.md) | 10 | 5000 |
 | [SPECIAL CATEGORY](./SPECIAL_CATEGORY/README.md) | 5 | 3200 |
 | [STEGANO](./STEGANO/README.md) | 8 | 4850 |
 | [THREAT INTELLIGENCE](./THREAT_INTELLIGENCE/README.md) | 5 | 3300 |
-| **Total** | **74** | **43448** |
+| **Total** | **74** | **43450** |
 
 ## How to use this archive
 
@@ -61,17 +61,16 @@ Challenge authors, as credited in the original task material:
 | Author | Challenges |
 |:---|---:|
 | Cry$t1L | 15 |
-| scritcho | 9 |
+| scritcho | 10 |
 | Giyuuuu | 8 |
 | Slender-man | 7 |
 | Cipher | 6 |
 | Duzcoder | 6 |
 | SH3G0 | 6 |
+| PZyy | 5 |
 | Si.ROBOT | 5 |
 | BazdiG | 3 |
-| PinkPix3L | 1 |
-| PZyy | 1 |
-| scr1tcho | 1 |
+| PinkPix3L | 2 |
 
 Thanks also to the UNINTENDED organizers and infrastructure team.
 
@@ -124,7 +123,7 @@ Folder names are uppercased and made URL-safe; the category labels shown on each
 | GEOINT | [Beyond the Edge](./GEOINT/beyond-the-edge.md) | 700 |
 | GEOINT | [Bort](./GEOINT/bort.md) | 500 |
 | GEOINT | [camp](./GEOINT/camp.md) | 500 |
-| GEOINT | [Heaven on earth](./GEOINT/heaven-on-earth.md) | 498 |
+| GEOINT | [Heaven on earth](./GEOINT/heaven-on-earth.md) | 500 |
 | GEOINT | [LOST AIRPODS](./GEOINT/lost-airpods.md) | 500 |
 | GEOINT | [Mr bata](./GEOINT/mr-bata.md) | 500 |
 | GEOINT | [Official](./GEOINT/official.md) | 500 |

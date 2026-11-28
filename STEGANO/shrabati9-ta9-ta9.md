@@ -11,7 +11,7 @@
 
 shrabati9 has been learning to code lately. what is up to?
 
-**Author:** scr1tcho
+**Author:** scritcho
 
 ---
 
